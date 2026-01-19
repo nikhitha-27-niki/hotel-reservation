@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hotel Room Reservation</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Hotel Room Reservation System</h1>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <form method="post" action="/book">
+            <input type="number" name="count" min="1" max="5"
+                   placeholder="No of rooms" required>
+            <button type="submit">Book</button>
+        </form>
+
+        <form method="post" action="/random">
+            <button type="submit">Random</button>
+        </form>
+
+        <form method="post" action="/reset">
+            <button type="submit">Reset</button>
+        </form>
+    </div>
+
+    <!-- FLOORS -->
+    <div class="hotel">
+
+        <div th:each="floor : ${#numbers.sequence(10,1)}" class="floor">
+
+            <div class="floor-title">
+                Floor <span th:text="${floor}"></span>
+            </div>
+
+            <div class="rooms">
+                <div th:each="room : ${rooms}"
+                     th:if="${room.roomNumber / 100 == floor}"
+                     th:class="'room ' + (${room.booked} ? 'booked' : 'free')">
+
+                    <span th:text="${room.roomNumber}"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
